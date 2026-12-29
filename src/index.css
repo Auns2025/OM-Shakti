@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #121216;
+  --color-cream: #f4f1ea;
+  --color-sand: #e9e2d4;
+  --color-gold: #f2c200;
+  --color-bronze: #b98500;
+  --color-cocoa: #5a3000;
+  --color-teal: #1a494c;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-script: "Italianno", cursive;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); overflow-x: clip; }
+section[id] { scroll-margin-top: 16px; }
+
+@utility text-gold-grad {
+  background: linear-gradient(100deg, #4a2600 0%, #8a5a00 35%, #d9a400 75%, #f2c200 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-gold-grad {
+  background: linear-gradient(100deg, #4a2600, #8a5a00 30%, #d9a400 70%, #f2c200);
+}
+
+@utility text-gold-light {
+  background: linear-gradient(100deg, #c99a2e, #f2c200 50%, #ffe27a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tilt { transform-style: preserve-3d; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
