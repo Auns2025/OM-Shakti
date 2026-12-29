@@ -5,6 +5,7 @@ import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Strokes from './components/Strokes.jsx'
 import BuildRoom from './components/BuildRoom.jsx'
+import ExtraServices from './components/ExtraServices.jsx'
 import Painting from './components/Painting.jsx'
 import Contact from './components/Contact.jsx'
 
@@ -31,6 +32,7 @@ export default function App() {
       <About />
       <Strokes />
       <BuildRoom />
+      <ExtraServices />
       <Painting />
       <Contact />
     </main>

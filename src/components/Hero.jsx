@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import logo from '../assets/logo.png'
-import heroImg from '../assets/hero.jpg'
-import { NAV } from '../config.js'
+import { HERO_IMAGE } from '../assets/images.js'
+import DubaiFacilityImage from '../assets/Dubai Facility Services Montage.png'
+import { CONTACT, NAV } from '../config.js'
 import Medallion3D from './Medallion3D.jsx'
 
 const Arrow = ({ className = 'w-4 h-4' }) => (
@@ -56,11 +57,11 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="home" ref={root} className="min-h-svh p-2 sm:p-4 bg-sand flex">
-      <div className="relative flex flex-col w-full max-w-[1600px] mx-auto rounded-[26px] sm:rounded-[36px] bg-white p-2 sm:p-4 shadow-2xl shadow-cocoa/15">
+    <section id="home" ref={root} className="min-h-svh p-2 md:p-4 bg-sand flex">
+      <div className="relative flex flex-col w-full max-w-[1600px] mx-auto rounded-[26px] sm:rounded-[36px] bg-cream md:bg-white p-2 md:p-4 shadow-2xl shadow-cocoa/15">
         {/* NAV: logo tab | curved centre tab | CTA */}
         <header className="h-nav relative z-30 flex items-center justify-between gap-3 h-16 lg:h-[76px] px-1 sm:px-3 pb-2">
-          <a href="#home" className="shrink-0"><img src={logo} alt="OM Shakti Technical Services" className="h-11 sm:h-14 w-auto" /></a>
+          <a href="#home" className="shrink-0"><img src={logo} alt="OM Shakti Technical Services" className="h-11 md:h-14 w-auto" /></a>
 
           <nav className="hidden lg:flex relative self-stretch flex-1 max-w-[760px] -mt-4 items-center justify-center">
             <svg className="absolute inset-0 w-full h-full" viewBox="0 0 760 90" preserveAspectRatio="none" aria-hidden="true">
@@ -74,8 +75,8 @@ export default function Hero() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href="#contact" className="hidden sm:inline-flex items-center h-12 px-7 rounded-full bg-ink text-white text-sm font-medium hover:bg-cocoa transition-colors">Get a Quote</a>
-            <a href="#contact" aria-label="Contact us" className="hidden sm:grid place-items-center w-12 h-12 rounded-full bg-ink text-white hover:bg-cocoa hover:rotate-45 transition-all"><Arrow /></a>
+            <a href="#contact" className="hidden md:inline-flex items-center h-12 px-7 rounded-full bg-ink text-white text-sm font-medium hover:bg-cocoa transition-colors">Get a Quote</a>
+            <a href="#contact" aria-label="Contact us" className="hidden md:grid place-items-center w-12 h-12 rounded-full bg-ink text-white hover:bg-cocoa hover:rotate-45 transition-all"><Arrow /></a>
             <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu" className="lg:hidden grid place-items-center w-11 h-11 rounded-full bg-gold text-ink text-xl">{open ? '✕' : '☰'}</button>
           </div>
 
@@ -91,31 +92,42 @@ export default function Hero() {
         {/* STAGE */}
         <div className="h-stage relative flex-1 flex flex-col [perspective:1400px]">
           <div className="h-tilt tilt relative flex-1 flex flex-col rounded-[22px] sm:rounded-[30px] bg-cream lg:min-h-[560px]">
-            <div className="h-photo relative shrink-0 h-[38svh] sm:h-[48svh] min-h-[250px] max-h-[620px] lg:absolute lg:right-0 lg:inset-y-0 lg:h-full lg:max-h-none lg:left-[32%] overflow-hidden rounded-[22px] sm:rounded-[30px]" style={{ clipPath: 'inset(0 0 0 0)' }}>
+            <div className="h-photo order-2 relative flex-1 min-h-[220px] max-h-[55svh] overflow-hidden rounded-[22px] md:order-none md:flex-none md:h-[48svh] md:min-h-[250px] md:max-h-[620px] md:rounded-[30px] lg:absolute lg:right-0 lg:inset-y-0 lg:h-full lg:max-h-none lg:left-[32%]" style={{ clipPath: 'inset(0 0 0 0)' }}>
               <div className="h-pan absolute -inset-x-4 -inset-y-0">
-                <img src={heroImg} alt="OM Shakti technicians painting and tiling an interior" className="h-img w-full h-full object-cover object-[75%_45%]" />
+                <img src={DubaiFacilityImage} alt="OM Shakti technical services project" className="h-img w-full h-full object-cover object-[68%_45%] md:object-[72%_45%] lg:object-[75%_45%]" />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-transparent lg:bg-gradient-to-r lg:via-cream/10 lg:via-35%" />
+              <div className="absolute inset-0 hidden bg-gradient-to-t from-cream via-transparent to-transparent md:block md:via-cream/35 lg:bg-gradient-to-r lg:from-cream lg:via-cream/60 lg:via-35% lg:to-transparent" />
+              <svg className="absolute inset-x-0 bottom-0 z-10 h-9 w-full md:hidden" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 18C110 46 280 43 400 8V48H0Z" fill="var(--color-cream)" />
+                <path d="M0 18C110 46 280 43 400 8" fill="none" stroke="var(--color-bronze)" strokeWidth="2" />
+              </svg>
             </div>
 
-            <div className="relative z-10 flex-1 flex flex-col justify-center px-5 sm:px-10 lg:px-16 -mt-8 lg:mt-0 lg:pt-10 pb-6 lg:pb-10 [transform:translateZ(40px)]">
-              <p className="h-fade flex items-center gap-4 text-[11px] sm:text-[13px] tracking-[0.2em] sm:tracking-[0.3em] uppercase text-ink/70">
-                Dubai Technical Services <span className="h-px w-12 sm:w-20 bg-bronze" />
+            <div className="order-1 relative z-10 flex flex-col justify-start px-4 pb-6 pt-3 md:order-none md:flex-1 md:justify-center md:px-10 md:-mt-8 lg:mt-0 lg:px-16 lg:pt-10 lg:pb-10 [transform:translateZ(40px)]">
+              <p className="h-fade flex items-center gap-2 text-[10px] tracking-[0.16em] uppercase text-ink/70 md:gap-4 md:text-[13px] md:tracking-[0.3em]">
+                Dubai Technical Services <span className="h-px w-10 shrink-0 bg-bronze md:w-20" />
               </p>
-              <h1 className="mt-4 font-serif leading-[1.02] text-[clamp(2.7rem,6.2vw,6.2rem)]">
-                <span className="h-line block overflow-hidden pb-1"><span className="block">Built Right.</span></span>
-                <span className="h-line block overflow-hidden pb-2"><span className="block text-gold-grad">Kept Running.</span></span>
+              <h1 className="mt-3 font-serif leading-[1.02] text-[clamp(2rem,10vw,3.75rem)] md:mt-4 md:text-[clamp(2.7rem,6.2vw,6.2rem)]">
+                <span className="h-line block overflow-hidden pb-1"><span className="block whitespace-nowrap">Built Right.</span></span>
+                <span className="h-line block overflow-hidden pb-2"><span className="block whitespace-nowrap text-gold-grad">Kept Running.</span></span>
               </h1>
-              <p className="h-fade mt-4 max-w-md text-base sm:text-lg text-ink/70 leading-relaxed">
+              <p className="h-fade mt-3 max-w-md text-sm leading-relaxed text-ink/70 md:mt-4 md:text-lg">
                 Complete technical solutions for construction, installation and maintenance of homes, offices and industrial spaces.
               </p>
-              <div className="h-fade mt-7">
-                <a href="#contact" className="group inline-flex items-center gap-6 rounded-full bg-gold-grad pl-8 pr-2 py-2 text-white font-medium shadow-lg shadow-cocoa/30 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+              <div className="h-fade mt-5 flex flex-nowrap items-center gap-3 md:mt-7 md:flex-wrap md:gap-x-5 md:gap-y-3">
+                <a href="#contact" className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-gold-grad py-1.5 pl-5 pr-1.5 text-sm font-medium text-white shadow-lg shadow-cocoa/30 transition-all hover:-translate-y-0.5 hover:shadow-xl md:gap-6 md:py-2 md:pl-8 md:pr-2 md:text-base">
                   Book a Service
                   <span className="grid place-items-center w-11 h-11 rounded-full bg-white text-ink group-hover:rotate-45 transition-transform"><Arrow /></span>
                 </a>
+                <a href={`tel:${CONTACT.phone}`} aria-label={`Call ${CONTACT.phone}`} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-bronze/60 bg-white text-cocoa shadow-md transition-colors hover:bg-cream md:hidden">
+                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+                </a>
+                <a href={`tel:${CONTACT.phone}`} className="hidden min-h-11 items-center gap-2 font-medium text-ink hover:text-bronze md:inline-flex">
+                  <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+                  {CONTACT.phone}
+                </a>
               </div>
-              <ul className="h-fade mt-8 lg:mt-14 flex flex-col sm:flex-row gap-4 sm:gap-0 sm:divide-x sm:divide-ink/15">
+              <ul className="h-fade mt-8 hidden flex-col gap-4 md:flex md:flex-row md:gap-0 md:divide-x md:divide-ink/15 lg:mt-14">
                 {FEATURES.map(([a, b, d]) => (
                   <li key={a} className="flex items-center gap-3 sm:px-5 sm:first:pl-0">
                     <svg className="w-7 h-7 shrink-0 text-cocoa" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
@@ -125,7 +137,7 @@ export default function Hero() {
               </ul>
             </div>
 
-            <div className="h-fade absolute z-20 right-2 top-2 w-20 h-20 sm:w-36 sm:h-36 lg:top-auto lg:right-4 lg:bottom-4 lg:w-48 lg:h-48 [transform:translateZ(80px)]">
+            <div className="h-fade absolute z-20 right-2 top-2 hidden w-20 h-20 md:block md:w-36 md:h-36 lg:top-auto lg:right-4 lg:bottom-4 lg:w-48 lg:h-48 [transform:translateZ(80px)]">
               <Medallion3D />
             </div>
           </div>

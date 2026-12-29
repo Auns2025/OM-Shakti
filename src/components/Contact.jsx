@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import medal from '../assets/medal.png'
-import { CONTACT, NAV, SERVICES } from '../config.js'
+import { CONTACT, EXTRA_SERVICES, NAV, SERVICES } from '../config.js'
 
 const field = 'w-full rounded-2xl bg-white border border-ink/10 px-5 py-3.5 outline-none focus:border-bronze focus:ring-4 focus:ring-gold/25'
 
@@ -24,7 +24,11 @@ export default function Contact() {
           <h2 className="font-serif text-6xl sm:text-7xl text-gold-grad">Talk</h2>
           <p className="mt-5 text-lg text-ink/70 max-w-md">Tell us about your space and the work you need. Construction, installation or maintenance.</p>
           <dl className="mt-8 space-y-4">
-            {[['Phone', CONTACT.phone || '+971 XX XXX XXXX'], ['Email', CONTACT.email || 'your-email@domain.ae'], ['Location', CONTACT.address]].map(([k, v]) => (
+            <div>
+              <dt className="text-xs uppercase tracking-[0.25em] text-bronze">Phone</dt>
+              <dd className="text-xl"><a href={`tel:${CONTACT.phone}`} className="hover:text-bronze">{CONTACT.phone}</a></dd>
+            </div>
+            {[...(CONTACT.email ? [['Email', CONTACT.email]] : []), ['Location', CONTACT.address]].map(([k, v]) => (
               <div key={k}><dt className="text-xs uppercase tracking-[0.25em] text-bronze">{k}</dt><dd className="text-xl">{v}</dd></div>
             ))}
           </dl>
@@ -33,7 +37,7 @@ export default function Contact() {
           <input className={field} name="name" placeholder="Your name" aria-label="Your name" required />
           <input className={field} name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" required />
           <select className={field} name="service" aria-label="Service">
-            {SERVICES.map(([s]) => <option key={s}>{s}</option>)}
+            {[...SERVICES, ...EXTRA_SERVICES].map(([s]) => <option key={s}>{s}</option>)}
           </select>
           <textarea className={field} name="message" rows="4" placeholder="Project details" aria-label="Project details" />
           <button className="w-full rounded-full bg-ink text-white py-4 font-medium hover:bg-cocoa transition-colors">Send Enquiry</button>
@@ -44,6 +48,7 @@ export default function Contact() {
         <img src={medal} alt="" className="w-24 mx-auto" />
         <p className="mt-4 font-serif text-2xl">OM SHAKTI <span className="text-gold">أوم شاكتي</span></p>
         <p className="text-white/50 text-sm">Technical Services LLC · AC · HVAC · MEP · Kitchen Equipment</p>
+        <a href={`tel:${CONTACT.phone}`} className="mt-3 inline-block text-gold hover:text-white">{CONTACT.phone}</a>
         <nav className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/70">
           {NAV.map(([l, id]) => <a key={id} href={`#${id}`} className="hover:text-gold">{l}</a>)}
         </nav>

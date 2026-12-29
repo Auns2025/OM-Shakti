@@ -1,6 +1,6 @@
 // >>> Client ki asal contact details yahan likhein. Company profile mein ye nahi thin.
 export const CONTACT = {
-  phone: '',     // e.g. '+971501234567'
+  phone: '+971563886672',
   whatsapp: '',  // digits only, e.g. '971501234567'
   email: '',     // e.g. 'info@yourdomain.ae'
   address: 'Dubai, United Arab Emirates',
@@ -27,4 +27,14 @@ export const SERVICES = [
   ['Kitchens Installation', 'Cabinets and counters fitted to your space.'],
   ['Electromechanical Equipment Installation & Maintenance', 'Plant and equipment kept running reliably.'],
   ['Painting Contracting', 'The final coat: interior and exterior painting that lasts.'],
+]
+
+export const EXTRA_SERVICES = [
+  ['Kitchen Equipment Maintenance', 'Reliable maintenance and repair for commercial kitchen equipment.'],
+  ['Building Maintenance', 'Ongoing care and repairs to keep buildings safe and running smoothly.'],
+  ['Annual Maintenance Contracts (AMC)', 'Planned maintenance support tailored to your property and equipment.'],
+  ['HVAC', 'Heating, ventilation and air-conditioning system servicing and support.'],
+  ['Refrigeration, Chillers & Freezers', 'Installation, maintenance and repairs for commercial cooling equipment.'],
+  ['Cold Rooms', 'Cold-room installation, servicing and temperature-control maintenance.'],
+  ['Stainless Steel (SS) Fabrication', 'Custom stainless-steel fabrication for commercial and technical spaces.'],
 ]

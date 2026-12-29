@@ -1,13 +1,12 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import painter from '../assets/interior.jpg'
-import engineer from '../assets/engineer.jpg'
-import wheel from '../assets/wheel.jpg'
+import { ABOUT_IMAGES } from '../assets/images.js'
 
 const COLS = [
   { script: 'Fit-Out', title: '& Interiors', img: painter, color: '#8a5a00', items: ['Painting Contracting', 'Carpentry & Wood Flooring', 'Floor & Wall Tiling', 'False Ceiling & Partitions', 'Kitchens Installation'] },
-  { script: 'MEP', title: 'Services', img: engineer, color: '#3d2000', items: ['AC, Ventilation & Air Filtration', 'Plumbing & Sanitary', 'Electrical Fittings & Fixtures', 'Electromechanical Equipment'] },
-  { script: 'Install &', title: 'Maintain', img: wheel, color: '#1a494c', items: ['Steel Products Installation', 'Equipment Maintenance', 'Repairs & Servicing', 'Long-Term Support'] },
+  { script: 'MEP', title: 'Services', img: ABOUT_IMAGES[2], color: '#3d2000', items: ['AC, Ventilation & Air Filtration', 'Plumbing & Sanitary', 'Electrical Fittings & Fixtures', 'Electromechanical Equipment'] },
+  { script: 'Install &', title: 'Maintain', img: ABOUT_IMAGES[1], color: '#1a494c', items: ['Steel Products Installation', 'Equipment Maintenance', 'Repairs & Servicing', 'Long-Term Support'] },
 ]
 
 // Rough-edged paint stroke, generated so no two columns look identical
